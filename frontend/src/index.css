@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom components */
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500 disabled:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-900 hover:bg-gray-300 focus:ring-gray-500 disabled:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  
+  .btn-success {
+    @apply bg-green-600 text-white hover:bg-green-700 focus:ring-green-500 disabled:bg-green-400 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 disabled:bg-red-400 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 shadow-sm;
+  }
+  
+  .input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+  
+  .textarea {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-y;
+  }
+  
+  .select {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white;
+  }
+
+  /*
+    Scroll helpers:
+    - .scroll-area: apply to any container you want to be scrollable (vertical)
+    - .scroll-area--thin: smaller thumb width
+    - .scroll-shadow: adds top & bottom gradient shadows to hint more content exists (works with position:relative container)
+  */
+  .scroll-area {
+    @apply overflow-auto relative;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scroll-area--thin {
+    /* smaller track/thumb on webkit */
+    scrollbar-width: thin; /* Firefox */
+  }
+
+  .scroll-area--paper-thin {
+    /* ultra-thin scrollbar, thin as paper */
+    scrollbar-width: thin; /* Firefox */
+  }
+
+  .scroll-shadow::before,
+  .scroll-shadow::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 18px;
+    pointer-events: none;
+    transition: opacity .2s ease;
+    opacity: 0;
+  }
+
+  /* top shadow */
+  .scroll-shadow::before {
+    top: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0));
+  }
+
+  /* bottom shadow */
+  .scroll-shadow::after {
+    bottom: 0;
+    background: linear-gradient(to top, rgba(255,255,255,0.9), rgba(255,255,255,0));
+  }
+
+  /* Activated shadow (add via JS on scroll or Tailwind states when possible) */
+  .scroll-shadow.has-top::before { opacity: 1; }
+  .scroll-shadow.has-bottom::after { opacity: 1; }
+
+  /* Focus-visible outline for keyboard users */
+  .scroll-area:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.18);
+    border-radius: 8px;
+  }
+}
+
+/* Toast animations */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.toast-enter {
+  animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.toast-exit {
+  animation: slideOutRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Drag and drop styles */
+.drag-over {
+  @apply bg-blue-50 border-blue-300;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-gray-300 border-t-blue-600;
+}
+
+/* -------------------------
+   Custom Scrollbar Styling
+   - Works on WebKit (Chrome, Safari, Edge)
+   - Firefox fallback using scrollbar-width and scrollbar-color
+   - Use .scroll-area or .scroll-area--thin on containers
+   ------------------------- */
+
+/* WebKit scrollbar */
+.scroll-area::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.scroll-area--thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scroll-area--paper-thin::-webkit-scrollbar {
+  width: 1px;
+  height: 1px;
+}
+
+.scroll-area::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.03);
+  border-radius: 9999px;
+  margin: 4px 0;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+  background-clip: padding-box;
+  border-radius: 9999px;
+  border: 3px solid transparent; /* creates padding effect */
+  background-color: rgba(148,163,184,0.8); /* neutral gray thumb - more visible */
+  transition: background-color .15s ease, transform .08s ease;
+}
+
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148,163,184,0.85);
+  transform: scale(1.02);
+}
+
+/* Add a slightly stronger thumb when active (dragging) */
+.scroll-area::-webkit-scrollbar-thumb:active {
+  background-color: rgba(100,116,139,0.95);
+}
+
+/* Firefox */
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148,163,184,0.8) rgba(0,0,0,0.05);
+}
+
+.scroll-area--paper-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148,163,184,0.4) transparent;
+}
+
+.scroll-area--paper-thin::-webkit-scrollbar-thumb {
+  background-clip: padding-box;
+  border-radius: 9999px;
+  border: 0px solid transparent;
+  background-color: rgba(148,163,184,0.4);
+  transition: background-color .15s ease;
+}
+
+.scroll-area--paper-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148,163,184,0.6);
+}
+
+.scroll-area--paper-thin::-webkit-scrollbar-thumb:active {
+  background-color: rgba(100,116,139,0.8);
+}
+
+.scroll-area--paper-thin::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 9999px;
+  margin: 0;
+}
+
+/* Optional: when using dark backgrounds, you may want a variant .scroll-area--dark */
+/* Example (uncomment if you use): 
+.scroll-area--dark::-webkit-scrollbar-thumb { background-color: rgba(255,255,255,0.18); }
+.scroll-area--dark { scrollbar-color: rgba(255,255,255,0.18) transparent; }
+*/
+
+/* Helper to visually show a small shadow at the top/bottom while scrolling —
+   Note: toggling .has-top/.has-bottom can be done easily in your component on scroll */
+.scroll-area.scroll-shadow {
+  position: relative; /* required for pseudo elements to position correctly */
+}
+
+/* small accessibility tweak: ensure keyboard users can tab into the scroll area */
+.scroll-area:focus {
+  outline: none;
+}
+
+/* Example utility (optional) for a fixed height scroll region commonly used in modals */
+.scroll-region-md {
+  max-height: 48vh;
+}
+
+/* Very small screens fallback: ensure scrollable area still works */
+@media (max-width: 640px) {
+  .scroll-area {
+    -webkit-overflow-scrolling: touch;
+  }
+}

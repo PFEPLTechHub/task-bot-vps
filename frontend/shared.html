@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Shared Task Management View - View tasks and projects shared with you" />
+    <meta name="keywords" content="shared tasks, task management, project management, team collaboration" />
+    <meta name="author" content="Task Management System" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d6efd" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shared Task Management View" />
+    <meta property="og:description" content="View shared tasks and projects" />
+    <meta property="og:url" content="" />
+    <meta property="og:site_name" content="Task Management System" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Shared Task Management View" />
+    <meta property="twitter:description" content="View shared tasks and projects" />
+    
+    <title>Shared Task Management View</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'blue-50': '#eff6ff',
+              'blue-100': '#dbeafe',
+              'blue-200': '#bfdbfe',
+              'blue-300': '#93c5fd',
+              'blue-400': '#60a5fa',
+              'blue-500': '#3b82f6',
+              'blue-600': '#2563eb',
+              'blue-700': '#1d4ed8',
+              'blue-800': '#1e40af',
+              'blue-900': '#1e3a8a',
+              'green-50': '#f0fdf4',
+              'green-100': '#dcfce7',
+              'green-200': '#bbf7d0',
+              'green-300': '#86efac',
+              'green-400': '#4ade80',
+              'green-500': '#22c55e',
+              'green-600': '#16a34a',
+              'green-700': '#15803d',
+              'green-800': '#166534',
+              'green-900': '#14532d',
+              'gray-50': '#f9fafb',
+              'gray-100': '#f3f4f6',
+              'gray-200': '#e5e7eb',
+              'gray-300': '#d1d5db',
+              'gray-400': '#9ca3af',
+              'gray-500': '#6b7280',
+              'gray-600': '#4b5563',
+              'gray-700': '#374151',
+              'gray-800': '#1f2937',
+              'gray-900': '#111827',
+              'red-50': '#fef2f2',
+              'red-100': '#fee2e2',
+              'red-200': '#fecaca',
+              'red-300': '#fca5a5',
+              'red-400': '#f87171',
+              'red-500': '#ef4444',
+              'red-600': '#dc2626',
+              'red-700': '#b91c1c',
+              'red-800': '#991b1b',
+              'red-900': '#7f1d1d'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      
+      .animate-spin {
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      
+      .transition-shadow {
+        transition: box-shadow 0.15s ease-in-out;
+      }
+      
+      .transition-all {
+        transition: all 0.15s ease-in-out;
+      }
+      
+      /* Custom card class from your main app */
+      .card {
+        background-color: white;
+        border-radius: 0.75rem;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" role="main" aria-label="Shared Task Management Interface"></div>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel" src="/src/shared.jsx"></script>
+  </body>
+</html>

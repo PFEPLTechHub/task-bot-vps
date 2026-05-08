@@ -1,0 +1,33 @@
+# Systemd service file for Task Bot
+# Place this file in /etc/systemd/system/taskbot.service
+# Then run: sudo systemctl daemon-reload
+
+[Unit]
+Description=Task Bot Telegram Application
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=yourusername
+Group=yourusername
+WorkingDirectory=/home/yourusername/task-bot
+Environment=NODE_ENV=production
+Environment=PATH=/usr/bin:/usr/local/bin
+ExecStart=/usr/bin/node app.js
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=taskbot
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/home/yourusername/task-bot/logs
+ReadWritePaths=/home/yourusername/task-bot/public
+
+[Install]
+WantedBy=multi-user.target
